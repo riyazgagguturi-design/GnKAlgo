@@ -1,0 +1,29 @@
+{
+  "name": "GNK Algo",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "user": "ubuntu",
+  "repositoryDependencies": [
+    "github.com/riyazgagguturi-design/gnkalgo_Dev"
+  ],
+  "install": "bash scripts/cloud-agent-install.sh",
+  "start": "bash scripts/cloud-agent-start.sh",
+  "terminals": [
+    {
+      "name": "backend",
+      "command": "bash -lc 'source scripts/resolve-gnkalgo-dev.sh && exec ./scripts/cloud-agent-backend.sh'",
+      "description": "FastAPI API on http://localhost:8000"
+    },
+    {
+      "name": "frontend",
+      "command": "bash -lc 'source scripts/resolve-gnkalgo-dev.sh && exec ./scripts/cloud-agent-frontend.sh'",
+      "description": "Vite dev server on http://localhost:3000"
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 3000 },
+    { "name": "api", "port": 8000 }
+  ]
+}
