@@ -8,8 +8,8 @@
   "repositoryDependencies": [
     "github.com/riyazgagguturi-design/gnkalgo_Dev"
   ],
-  "install": "bash scripts/cloud-agent-install.sh",
-  "start": "bash scripts/cloud-agent-start.sh",
+  "install": "bash /agent/repos/GnKAlgo/scripts/cloud-agent-install.sh || (cd \"${CURSOR_REPO_ROOT:-/workspace}\" && bash scripts/cloud-agent-install.sh)",
+  "start": "bash /agent/repos/GnKAlgo/scripts/cloud-agent-start.sh || (cd \"${CURSOR_REPO_ROOT:-/workspace}\" && bash scripts/cloud-agent-start.sh)",
   "terminals": [
     {
       "name": "backend",
